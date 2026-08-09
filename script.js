@@ -41,7 +41,7 @@ function projectRoute(url) {
   return projectRoutes.get(url.pathname) || 'project-detail';
 }
 
-function openView(viewName, targetId, updateHistory = true) {
+function openView(viewName, targetId, updateHistory = true, shouldScroll = true) {
   if (viewName !== 'project-detail') {
     projectRequestId += 1;
     projectDetailSection.replaceChildren();
@@ -66,7 +66,10 @@ function openView(viewName, targetId, updateHistory = true) {
   navigationButton.setAttribute('aria-expanded', 'false');
 
   const target = document.getElementById(targetId);
-  if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+
+  if (shouldScroll && target) {
+    target.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
   if (updateHistory) history.pushState({ viewName, targetId }, '', `#${targetId}`);
 }
 
@@ -155,9 +158,12 @@ function viewFromHash() {
     : { viewName: 'home', targetId: 'home' };
 }
 
-function followRoute(route, updateHistory = false) {
-  if (route.projectPath) openProject(route.projectPath, updateHistory);
-  else openView(route.viewName, route.targetId, updateHistory);
+function followRoute(route, updateHistory = false, shouldScroll = true) {
+  if (route.projectPath) {
+    openProject(route.projectPath, updateHistory);
+  } else {
+    openView(route.viewName, route.targetId, updateHistory, shouldScroll);
+  }
 }
 
 navigationButton.addEventListener('click', () => {
@@ -245,5 +251,13 @@ window.addEventListener('popstate', () => {
   followRoute(viewFromHash(), false);
 });
 
-followRoute(viewFromHash(), false);
+const initialRoute = viewFromHash();
+
+if (window.location.hash) {
+  followRoute(initialRoute, false, true);
+} else {
+  followRoute(initialRoute, false, false);
+  window.scrollTo(0, 0);
+}
+
 document.querySelector('#current-year').textContent = new Date().getFullYear();
