@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thermoelectric-generator and biomedical model-reduction research by Dr Onkar Jadhav.">
+  <title>Thermoelectric generators for active implants | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Biomedical modelling · Model reduction</p>
+      <h1>Thermoelectric generators for active implants</h1>
+      <p class="project-deck">Compact thermal models for miniaturised devices that harvest temperature differences in human tissue to power medical implants.</p>
+      <p class="project-authors">Onkar Jadhav · Cheng Dong Yuan · Evgenii Rudnyi · Dennis Hohlfeld · Tamara Bechtold</p>
+      <p class="project-affiliation">MSc research · University of Rostock</p>
+      <p class="project-venue">Research outputs · 2017–2018</p>
+      <nav class="project-resource-links" aria-label="Project resources">
+        <a href="https://ieeexplore.ieee.org/document/8278689" target="_blank" rel="noreferrer">IEEE paper</a>
+        <a href="https://www.jade-hs.de/fileadmin/fb_ingenieurwissenschaften/Sim_mechatron_Systeme/scee2018-Jadhav.pdf" target="_blank" rel="noreferrer">Model-reduction paper</a>
+        <a href="https://www.elaine.uni-rostock.de/en/research/publications/2018/" target="_blank" rel="noreferrer">ELAINE</a>
+      </nav>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/paper-figures/thermoelectric-figure-4-leg-dimension.png" target="_blank" rel="noreferrer"><img src="../assets/projects/thermoelectric-implants-thumb.jpg" alt="Published thermoelectric-generator design curve relating thermocouple-leg size to electrical power and open-circuit voltage" width="698" height="440" loading="eager" decoding="async"></a>
+        <figcaption>Thermoelectric-generator geometry study for an electrically active implant.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section">
+      <h2>Abstract</h2>
+      <p>Electrically active implants for regenerative therapies (e.g. regeneration of bone tissue or deep brain stimulation for the treatment of motion disorders) are gaining on importance within an aging population. The implants must be replaced during the course of the therapy. Their performance requirements vary from a few microwatts to a few milliwatts and will keep increasing with growing functionality. 
+        In order to extend the life of electrical active implants and thus avoid the expensive and risky operations for their replacement, a considerable amount of the implant’s energy requirement shall be covered by the conversion of mechanical or thermal body energy into electrical power. In this work, we present a multiphysical model of a miniaturized thermoelectric generator for electrically active implants, 
+        which uses temperature gradients in human tissue. Based on this model, we analyze the influence of the geometry and material parameters on the thermal and electrical properties and aim for an optimal transducer design. Furthermore, we use mathematical methods of model order reduction to create an accurate compact model that can be applied within a system simulation.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Introduction</h2>
+      <p>Active medical implants commonly rely on batteries whose finite lifetime may require replacement surgery. The temperature gradient between the body core and skin offers a continuous energy source, but the performance of a miniaturised thermoelectric generator depends on tissue geometry, material properties, blood perfusion, ambient conditions and device design.</p>
+      <div class="project-flow" role="img" aria-label="A tissue and thermoelectric-generator model is reduced to a compact thermal model for efficient device studies">
+        <div class="project-flow-stage">
+          <strong>Tissue + TEG model</strong>
+          <span>Layered heat transfer and embedded energy harvester</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>Compact thermal model</strong>
+          <span>Nonlinear and parametric model reduction</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>Device studies</strong>
+          <span>Fast environmental and design evaluation</span>
+        </div>
+      </div>
+      <dl class="project-highlights">
+        <div>
+          <dt>Goal</dt>
+          <dd>Evaluate body-heat energy harvesting for active implants without repeatedly solving a costly tissue-device model.</dd>
+        </div>
+        <div>
+          <dt>Key idea</dt>
+          <dd>Reduce a layered thermal tissue and thermoelectric-generator model while retaining nonlinear and parametric effects.</dd>
+        </div>
+        <div>
+          <dt>Takeaway</dt>
+          <dd>The compact models provide a pathway to efficient environmental, design and coupled device–circuit studies.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section">
+      <h2>Methodology</h2>
+      <p>The physical model represented a thermoelectric generator embedded in layered human tissue containing muscle, fat and skin. Heat transport included tissue conduction, boundary convection and temperature-dependent metabolic heat generation, allowing the available temperature difference across the generator to be estimated.</p>
+      <p>Several compact-modelling strategies were studied: snapshot-based linearisation of nonlinear heat inputs, parametric model reduction for ambient temperature and skin convection, and reduced representations suitable for repeated parameter studies and coupled device–circuit simulation.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Results and outcomes</h2>
+      <ul class="result-list">
+        <li>Design and analysis of a thermoelectric generator for electrically active implants.</li>
+        <li>Nonlinear-input reduction of thermal human-tissue models.</li>
+        <li>Parametric reduced models for efficient environmental and design studies.</li>
+        <li>A pathway towards fast co-simulation of the generator, tissue and electrical circuitry.</li>
+      </ul>
+
+      <h3>Generator design and compact-model validation</h3>
+      <p>The source paper reports a maximum electrical power of 94.5 μW for a thermocouple-leg cross-section of 275 × 275 μm². Its transient thermal model was reduced from 106,467 to 30 degrees of freedom, and the full and reduced temperature histories closely overlap at the TEG and skin surfaces.</p>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/thermoelectric-figure-4-leg-dimension.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/thermoelectric-figure-4-leg-dimension.png" alt="Paper plot of electrical power and open-circuit voltage against thermocouple leg edge length" width="800" height="504" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 4.</strong> Maximum electrical power is obtained for a leg edge length of 275 μm, smaller dimensions cause an excessive electrical resistance; wider legs will lead to a drop in temperature difference. Source: <a href="https://ieeexplore.ieee.org/document/8278689" target="_blank" rel="noreferrer">Jadhav et al. (2017)</a>.</figcaption>
+        </figure>
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/thermoelectric-figure-5-temperature-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/thermoelectric-figure-5-temperature-comparison.png" alt="Paper plot comparing full and reduced thermal-model temperatures at the top and bottom TEG surfaces and the skin surface" width="940" height="712" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 5.</strong> Temperature result comparison between full and reduced model at top surface, bottom surface and skin surface of the TEG model. Source: <a href="https://ieeexplore.ieee.org/document/8278689" target="_blank" rel="noreferrer">Jadhav et al. (2017)</a>.</figcaption>
+        </figure>
+      </div>
+
+      <h3>System-level power output</h3>
+      <p>In the reported co-simulation, the load resistance was varied from 1 Ω to 100 Ω. The calculated TEG voltage was 84.72 mV, with the resistance sweep identifying the load region that maximised delivered power.</p>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/thermoelectric-figure-8-load-resistance.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/thermoelectric-figure-8-load-resistance.png" alt="Paper plot of power dissipated in the electrical load as a function of logarithmic load resistance" width="948" height="700" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 8.</strong> Power dissipated in load resistance for different load resistance values. Source: <a href="https://ieeexplore.ieee.org/document/8278689" target="_blank" rel="noreferrer">Jadhav et al. (2017)</a>.</figcaption>
+        </figure>
+      </div>
+      <p class="project-table-note">The paper’s results are presented here through its original figures and accompanying reported values; no additional results table has been constructed.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Technology and research setting</h2>
+      <p>The work grew from MSc research at the University of Rostock and used finite-element thermal models, compact modelling, nonlinear and parametric model-order reduction, biomedical heat transfer and thermoelectric energy harvesting.</p>
+    </section>
+
+    
+    <section class="project-section project-bibtex" aria-labelledby="thermoelectric-bibtex">
+      <h2 id="thermoelectric-bibtex">BibTeX</h2>
+      <pre><code>@inproceedings{jadhav2017design,
+  author    = {Jadhav, Onkar Sandip and Yuan, Cheng Dong and Hohlfeld, Dennis and Bechtold, Tamara},
+  title     = {Design of a thermoelectric generator for electrical active implants},
+  booktitle = {MikroSystemTechnik 2017},
+  year      = {2017},
+  pages     = {402--405},
+  publisher = {VDE Verlag},
+  url       = {https://ieeexplore.ieee.org/document/8278689}
+}</code></pre>
+    </section>
+
+    <section class="project-section">
+      <h2>Research outputs</h2>
+      <ul class="result-list">
+        <li><a href="https://ieeexplore.ieee.org/document/8278689" target="_blank" rel="noreferrer">Design of a thermoelectric generator for electrically active implants</a>, IEEE MikroSystemTechnik Congress (2017).</li>
+        <li><a href="https://publications.rwth-aachen.de/record/723893/files/723893.pdf?version=1" target="_blank" rel="noreferrer">Nonlinear Model Order Reduction of Thermoelectric Generator for Electrically Active Implants</a>, <em>International Journal of Bioelectromagnetism</em> (2018).</li>
+        <li><a href="https://doi.org/10.1109/EuroSimE.2018.8369946" target="_blank" rel="noreferrer">Parametric Model Order Reduction of a Thermoelectric Generator for Electrically Active Implants</a>, EuroSimE (2018).</li>
+        <li><a href="https://www.jade-hs.de/fileadmin/fb_ingenieurwissenschaften/Sim_mechatron_Systeme/scee2018-Jadhav.pdf" target="_blank" rel="noreferrer">Load Snapshot Based Nonlinear-Input Model Order Reduction of a Thermal Human Tissue Model</a>, SCEE (2018).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

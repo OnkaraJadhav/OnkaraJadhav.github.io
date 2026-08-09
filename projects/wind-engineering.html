@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Multi-fidelity AI for wind engineering research by Dr Onkar Jadhav.">
+  <title>Multi-fidelity AI for wind engineering | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Machine learning · Computational fluid dynamics</p>
+      <h1>Multi-fidelity AI for wind engineering</h1>
+      <p class="project-deck">Multi-fidelity prediction of mean and RMS surface-pressure coefficients across the wind rose for a high-rise-building case.</p>
+      <p class="project-authors">Anina Šarkić Glumac · Onkar Jadhav · Vladimir Despotović · Bert Blocken · S. P. A. Bordas</p>
+      <p class="project-affiliation">Multi-fidelity CFD and machine-learning collaboration</p>
+      <p class="project-venue">Building and Environment · 2023</p>
+      <nav class="project-resource-links" aria-label="Project resources">
+        <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Paper</a>
+        <a href="https://github.com/OnkaraJadhav/Data4Wind_codes" target="_blank" rel="noreferrer">code</a>
+      </nav>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/paper-figures/wind-figure-9-model-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/wind-engineering-thumb.jpg" alt="LES and machine-learning predictions of mean and RMS surface-pressure coefficients around a high-rise building" width="559" height="440" loading="eager" decoding="async"></a>
+        <figcaption>LES and multi-fidelity machine-learning surface-pressure predictions for the high-rise-building benchmark.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section project-abstract" aria-labelledby="wind-abstract">
+      <h2 id="wind-abstract">Abstract</h2>
+      <p>Computational fluid dynamics (CFD) represents an attractive tool for estimating wind pressures and wind loads on high-rise buildings. The CFD analyses can be conducted either by low-fidelity simulations (RANS) or by high-fidelity ones (LES). 
+        The low-fidelity model can efficiently estimate wind pressures over a large range of wind directions, but it generally lacks accuracy. On the other hand, the high-fidelity model generally exhibits satisfactory accuracy, yet, 
+        the high computational cost can limit the number of approaching wind angles that can be considered. In order to take advantage of the main benefits of these two CFD approaches, a multi-fidelity machine learning framework is investigated 
+        that aims to ensure the simulation accuracy while maintaining the computational efficiency. The study shows that the accurate prediction of distributions of mean and rms pressure over a high-rise building for the entire wind rose can be obtained by utilizing 
+        only 3 LES-related wind directions. The artificial neural network is shown to perform best among considered machine learning models. Moreover, hyperparameter optimization significantly improves the model predictions, increasing the 
+ value in the case of rms pressure by 60%. Dominant and ineffective features are determined that provide a route to solve a similar application more effectively.</p>
+      </section>
+
+    <section class="project-section" aria-labelledby="wind-study">
+      <h2 id="wind-study">Research question and experimental design</h2>
+      <p>Wind-load assessment requires pressure estimates across many incident directions. Reynolds-averaged Navier–Stokes (RANS) simulations provide affordable directional coverage but do not resolve the unsteady fluctuations needed for reliable RMS pressure coefficients. Large-eddy simulation (LES) offers higher fidelity at substantially greater computational cost. The study asks how a small number of LES cases can be combined with a larger RANS dataset to predict both mean and RMS surface pressure across the wind rose.</p>
+      <p>The benchmark is a square-section high-rise-building model with a 400 mm height and 133.33 mm width, representing a 120 m building at full scale. Seven directions—0°, 7.5°, 15°, 22.5°, 30°, 37.5° and 45°—cover the full wind rose by symmetry. Each direction contributes 7,153 surface points, up to nine input features and two targets: mean pressure coefficient <span aria-label="mean C p">C̄<sub>p</sub></span> and RMS pressure coefficient C′<sub>p</sub>.</p>
+
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/wind-figure-1-building-geometry.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/wind-figure-1-building-geometry.png" alt="High-rise-building geometry, coordinate system, wind-direction convention, and horizontal and vertical analysis planes" width="1333" height="462" loading="eager" decoding="async"></a>
+          <figcaption><strong>Figure 1.</strong> Building geometry and coordinate system; top view with the wind-direction convention; and the horizontal and vertical planes used for pressure analysis. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Figure 1</a>.</figcaption>
+        </figure>
+      </div>
+
+      <dl class="project-highlights">
+        <div>
+          <dt>Low-fidelity coverage</dt>
+          <dd>RANS simulations for all seven wind directions provide the input flow and pressure fields.</dd>
+        </div>
+        <div>
+          <dt>High-fidelity targets</dt>
+          <dd>LES supplies mean and RMS pressure coefficients and is validated against wind-tunnel measurements.</dd>
+        </div>
+        <div>
+          <dt>Adaptive training</dt>
+          <dd>The final universal model uses LES data at 0°, 22.5° and 45° to predict the intervening directions.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section" aria-labelledby="wind-method">
+      <h2 id="wind-method">Methodology</h2>
+      <p>Four regression families were evaluated: support vector machine, random forest, gradient boosting and an artificial neural network (ANN). Models were first trained on the two extreme directions, {0°, 45°}, and tested at 15°, the most difficult held-out case. The study then compared intermediate LES directions and selected {0°, 22.5°, 45°} as the final training set.</p>
+      <p>Input ablations begin with five flow features and add surface coordinates and wind direction. Hyperparameters were optimised separately for each model. A final feature-selection step used F-statistics and mutual information to identify six dominant inputs before testing the universal ANN at 15° and 30°.</p>
+
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/wind-figure-6-les-validation.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/wind-figure-6-les-validation.png" alt="LES and wind-tunnel mean and RMS pressure-coefficient profiles for the zero-degree wind direction" width="1369" height="504" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 6.</strong> LES validation against wind-tunnel measurements at 0°. Mean and RMS pressure coefficients are compared around the building perimeter at 0.3 m height and along the middle roof line. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Figure 6</a>.</figcaption>
+        </figure>
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/wind-figure-12-feature-selection.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/wind-figure-12-feature-selection.png" alt="F-statistics and mutual-information scores and ranks for nine wind-engineering input features" width="1455" height="870" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 12.</strong> Feature selection using F-statistics and mutual information. The paper highlights the optimal six features in grey and reports each feature’s rank within the bars. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Figure 12</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="wind-results">
+      <h2 id="wind-results">Results</h2>
+      <p>The ANN produced the strongest predictions in the difficult 15° test case. With all nine features, hyperparameter optimisation improved its RMS-pressure R² from 0.4358 to 0.5745 and reduced RMSE from 0.0803 to 0.0693. The complete model comparison reported in the paper is reproduced below.</p>
+
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/wind-figure-9-model-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/wind-figure-9-model-comparison.png" alt="LES and machine-learning model comparisons of mean and RMS surface-pressure coefficients at three heights and on the roof" width="1369" height="1078" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 9.</strong> LES and machine-learning predictions at 15° after training on {0°, 45°} with nine features. Profiles compare mean and RMS pressure coefficients at three heights around the building and along the central vertical plane. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Figure 9</a>.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Model and feature-set comparison</h3>
+      <div class="project-table-wrap" role="region" aria-label="Machine-learning model and feature-set comparison" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 2.</strong> Test RMSE and R² for models trained on {0°, 45°} and tested at 15°, before and after hyperparameter optimisation.</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="3">Model</th>
+              <th scope="col" rowspan="3">Feature set</th>
+              <th scope="colgroup" colspan="4">Mean C̄<sub>p</sub></th>
+              <th scope="colgroup" colspan="4">RMS C′<sub>p</sub></th>
+            </tr>
+            <tr>
+              <th scope="colgroup" colspan="2">Not optimised</th>
+              <th scope="colgroup" colspan="2">Optimised</th>
+              <th scope="colgroup" colspan="2">Not optimised</th>
+              <th scope="colgroup" colspan="2">Optimised</th>
+            </tr>
+            <tr>
+              <th scope="col">R²</th>
+              <th scope="col">RMSE</th>
+              <th scope="col">R²</th>
+              <th scope="col">RMSE</th>
+              <th scope="col">R²</th>
+              <th scope="col">RMSE</th>
+              <th scope="col">R²</th>
+              <th scope="col">RMSE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="rowgroup" rowspan="4">Support vector machine</th>
+              <th scope="row">5 flow features</th>
+              <td>0.9293</td><td>0.1464</td><td>0.9293</td><td>0.1464</td><td>−0.2264</td><td>0.1176</td><td>−0.2264</td><td>0.1176</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Angle</th>
+              <td>0.9352</td><td>0.1431</td><td>0.9352</td><td>0.1431</td><td>0.2589</td><td>0.0914</td><td>0.2589</td><td>0.0914</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates</th>
+              <td>0.9253</td><td>0.1512</td><td>0.9253</td><td>0.1512</td><td>0.1805</td><td>0.0961</td><td>0.1805</td><td>0.0961</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates + angle</th>
+              <td>0.9511</td><td>0.1224</td><td>0.9511</td><td>0.1224</td><td>0.4006</td><td>0.0822</td><td>0.4006</td><td>0.0822</td>
+            </tr>
+            <tr>
+              <th scope="rowgroup" rowspan="4">Random forest</th>
+              <th scope="row">5 flow features</th>
+              <td>0.9295</td><td>0.1421</td><td>0.9381</td><td>0.1377</td><td>−0.2123</td><td>0.1169</td><td>−0.1887</td><td>0.1158</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Angle</th>
+              <td>0.9368</td><td>0.1399</td><td>0.9445</td><td>0.1304</td><td>0.2830</td><td>0.0908</td><td>0.2959</td><td>0.0891</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates</th>
+              <td>0.9301</td><td>0.1502</td><td>0.9416</td><td>0.1337</td><td>0.1846</td><td>0.0936</td><td>0.2097</td><td>0.0944</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates + angle</th>
+              <td>0.9532</td><td>0.1200</td><td>0.9581</td><td>0.1131</td><td>0.3840</td><td>0.0882</td><td>0.4223</td><td>0.0807</td>
+            </tr>
+            <tr>
+              <th scope="rowgroup" rowspan="4">Gradient boosting</th>
+              <th scope="row">5 flow features</th>
+              <td>0.9321</td><td>0.1408</td><td>0.9501</td><td>0.1237</td><td>−0.1188</td><td>0.1123</td><td>−0.0855</td><td>0.1107</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Angle</th>
+              <td>0.9415</td><td>0.1313</td><td>0.9585</td><td>0.1127</td><td>0.3131</td><td>0.0880</td><td>0.3738</td><td>0.0841</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates</th>
+              <td>0.9403</td><td>0.1380</td><td>0.9512</td><td>0.1217</td><td>0.2908</td><td>0.1084</td><td>0.3573</td><td>0.0851</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates + angle</th>
+              <td>0.9524</td><td>0.1199</td><td>0.9613</td><td>0.1088</td><td>0.3936</td><td>0.0827</td><td>0.4403</td><td>0.0794</td>
+            </tr>
+            <tr>
+              <th scope="rowgroup" rowspan="4">Artificial neural network</th>
+              <th scope="row">5 flow features</th>
+              <td>0.9469</td><td>0.1297</td><td>0.9515</td><td>0.1201</td><td>−0.1012</td><td>0.1078</td><td>0.0702</td><td>0.1024</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Angle</th>
+              <td>0.9588</td><td>0.1110</td><td>0.9668</td><td>0.1008</td><td>0.3994</td><td>0.0823</td><td>0.5046</td><td>0.0759</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates</th>
+              <td>0.9606</td><td>0.1098</td><td>0.9633</td><td>0.1051</td><td>0.3524</td><td>0.0978</td><td>0.4322</td><td>0.0800</td>
+            </tr>
+            <tr>
+              <th scope="row">+ Coordinates + angle</th>
+              <td>0.9656</td><td>0.1002</td><td>0.9705</td><td>0.0951</td><td>0.4358</td><td>0.0803</td><td>0.5745</td><td>0.0693</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">The paper reports the same values before and after optimisation for support vector regression because its default parameters were optimal. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Table 2</a>.</p>
+
+      <h3>Selecting the third LES direction</h3>
+      <p>Adding one intermediate high-fidelity case materially improved predictions over the two-direction baseline. Among the five candidates, 22.5° gave the highest average R² for both output variables.</p>
+      <div class="project-table-wrap" role="region" aria-label="Intermediate LES training-direction comparison" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 4.</strong> Test-average R² for the optimised ANN trained on different three-direction datasets with nine features.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Training directions</th>
+              <th scope="col">Mean C̄<sub>p</sub>, average R²</th>
+              <th scope="col">RMS C′<sub>p</sub>, average R²</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0°, 7.5°, 45°</th><td>0.9566</td><td>0.6657</td></tr>
+            <tr><th scope="row">0°, 15°, 45°</th><td>0.9655</td><td>0.8296</td></tr>
+            <tr><th scope="row"><strong>0°, 22.5°, 45°</strong></th><td><strong>0.9832</strong></td><td><strong>0.8531</strong></td></tr>
+            <tr><th scope="row">0°, 30°, 45°</th><td>0.9613</td><td>0.7856</td></tr>
+            <tr><th scope="row">0°, 37.5°, 45°</th><td>0.9577</td><td>0.6779</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Average R² is calculated over the held-out directions for each training set. Bold identifies the best reported row. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Table 4</a>.</p>
+
+      <h3>Universal model and dominant features</h3>
+      <p>The final ANN was trained on {0°, 22.5°, 45°}. The six-feature model retained or slightly improved the nine-feature result: at 30°, it achieved R² = 0.8861 and RMSE = 0.0352 for RMS pressure.</p>
+      <div class="project-table-wrap" role="region" aria-label="Universal ANN performance at fifteen and thirty degrees" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 5.</strong> Test RMSE and R² for the optimised ANN trained on {0°, 22.5°, 45°} and tested at 15° and 30°.</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Feature set</th>
+              <th scope="colgroup" colspan="4">15° test</th>
+              <th scope="colgroup" colspan="4">30° test</th>
+            </tr>
+            <tr>
+              <th scope="col">Mean R²</th>
+              <th scope="col">Mean RMSE</th>
+              <th scope="col">RMS R²</th>
+              <th scope="col">RMS RMSE</th>
+              <th scope="col">Mean R²</th>
+              <th scope="col">Mean RMSE</th>
+              <th scope="col">RMS R²</th>
+              <th scope="col">RMS RMSE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">5 flow features</th><td>0.9653</td><td>0.1030</td><td>0.3672</td><td>0.0822</td><td>0.9672</td><td>0.0907</td><td>0.4769</td><td>0.0749</td></tr>
+            <tr><th scope="row">+ Angle</th><td>0.9717</td><td>0.0930</td><td>0.7985</td><td>0.0478</td><td>0.9759</td><td>0.0777</td><td>0.8611</td><td>0.0412</td></tr>
+            <tr><th scope="row">+ Coordinates</th><td>0.9708</td><td>0.0945</td><td>0.7849</td><td>0.0501</td><td>0.9796</td><td>0.0890</td><td>0.8308</td><td>0.0485</td></tr>
+            <tr><th scope="row">+ Coordinates + angle</th><td>0.9764</td><td>0.0871</td><td>0.8294</td><td>0.0438</td><td>0.9814</td><td>0.0701</td><td>0.8824</td><td>0.0355</td></tr>
+            <tr><th scope="row">6 dominant features</th><td><strong>0.9768</strong></td><td><strong>0.0850</strong></td><td>0.8256</td><td>0.0439</td><td>0.9812</td><td>0.0702</td><td><strong>0.8861</strong></td><td><strong>0.0352</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Mean columns refer to C̄<sub>p</sub>; RMS columns refer to C′<sub>p</sub>. Bold marks the entries emphasised here; all numeric values reproduce the paper. <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">Source: paper Table 5</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="wind-cost-scope">
+      <h2 id="wind-cost-scope">Computational cost, scope and limitations</h2>
+      <p>The fidelity gap is substantial: the paper reports approximately 5.65 × 10<sup>4</sup> CPU hours for one LES wind direction, compared with about 20 CPU hours for one RANS simulation. Bootstrapping 100 ANN training samples required approximately 16.8 CPU hours on the stated eight-core workstation.</p>
+      <p>The benchmark is an isolated, centrosymmetric building without an urban neighbourhood. Changes in geometry or surroundings may require retraining, and the authors identify transfer learning as a route towards broader reuse. The ANN remains a black-box predictor, and the reported outputs are mean and RMS pressure coefficients rather than peak pressure.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="wind-technology">
+      <h2 id="wind-technology">Technology and data</h2>
+      <p>RANS and LES computational-fluid-dynamics surface fields; wind-tunnel validation data; Python and scikit-learn models including support vector regression, random forest and gradient boosting; an artificial neural network; hyperparameter optimisation; F-statistics and mutual-information feature selection; and evaluation with R² and RMSE.</p>
+    </section>
+
+    <section class="project-section project-bibtex" aria-labelledby="wind-bibtex">
+      <h2 id="wind-bibtex">BibTeX</h2>
+      <pre><code>@article{Glumac2023MultifidelityWind,
+  author  = {Glumac, Anina {\v{S}}arki{\'c} and Jadhav, Onkar and Despotovi{\'c}, Vladimir and Blocken, Bert and Bordas, Stephane P. A.},
+  title   = {A Multi-Fidelity Wind Surface Pressure Assessment via Machine Learning: A High-Rise Building Case},
+  journal = {Building and Environment},
+  volume  = {234},
+  pages   = {110135},
+  year    = {2023},
+  month   = apr,
+  doi     = {10.1016/j.buildenv.2023.110135},
+  url     = {https://doi.org/10.1016/j.buildenv.2023.110135}
+}</code></pre>
+      <p class="project-table-note">Citation metadata from the <a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">official journal record</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="wind-outputs">
+      <h2 id="wind-outputs">Research outputs</h2>
+      <p>Anina Šarkić Glumac, Onkar Jadhav, Vladimir Despotović, Bert Blocken and S. P. A. Bordas, “<a href="https://doi.org/10.1016/j.buildenv.2023.110135" target="_blank" rel="noreferrer">A multi-fidelity wind surface pressure assessment via machine learning: A high-rise building case</a>,” <em>Building and Environment</em>, 234, 110135 (2023).</p>
+      <p>The research was also presented at ECCOMAS, WCCM-APCOM and 8EACWE.</p>
+    </section>
+  </main>
+</body>
+</html>

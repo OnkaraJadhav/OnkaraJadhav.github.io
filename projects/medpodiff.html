@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="medPODiff medical-imaging research project by Dr Onkar Jadhav.">
+  <title>medPODiff | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Medical imaging · Generative AI</p>
+      <h1>medPODiff</h1>
+      <p class="project-deck">Uncertainty-aware generative AI for brain-MRI reconstruction and hallucination-risk detection.</p>
+      <p class="project-authors">Onkar Jadhav</p>
+      <p class="project-affiliation">The University of Western Australia</p>
+      <p class="project-venue">Ongoing research · 2026–present</p>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/paper-figures/medpodiff-uncertainty-decomposition.png" target="_blank" rel="noreferrer"><img src="../assets/projects/medpodiff-uncertainty-decomposition-thumb.jpg" alt="medPODiff coarse-fine brain-MRI uncertainty decomposition thumbnail" width="758" height="440" loading="eager" decoding="async"></a>
+        <figcaption>Coarse–fine MRI uncertainty decomposition.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section">
+      <h2>Abstract</h2>
+      <p>medPODiff extends uncertainty-aware generative AI to medical imaging, with current work on brain-MRI reconstruction, calibrated uncertainty and hallucination-risk detection.</p>
+      <!-- <p class="project-table-note">This is a project summary. medPODiff does not yet have a published paper abstract.</p> -->
+    </section>
+
+    <section class="project-section">
+      <h2>Introduction</h2>
+      <p>Medical-image reconstruction can produce plausible-looking anatomy even when some fine detail is weakly supported by the acquired measurements. In this high-stakes setting, reconstruction quality alone is not enough: a useful method should also communicate where its output may be unreliable.</p>
+      <div class="project-flow" role="img" aria-label="MRI input leads to generative reconstruction, followed by uncertainty and hallucination-risk assessment">
+        <div class="project-flow-stage">
+          <strong>MRI input</strong>
+          <span>Available imaging measurements</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>Generative reconstruction</strong>
+          <span>Distribution of plausible high-resolution images</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>Uncertainty &amp; hallucination risk</strong>
+          <span>Indicators of weakly supported detail</span>
+        </div>
+      </div>
+      <dl class="project-highlights">
+        <div>
+          <dt>Goal</dt>
+          <dd>Reconstruct high-resolution brain MRI while showing where recovered detail may be uncertain or unsupported.</dd>
+        </div>
+        <div>
+          <dt>Key idea</dt>
+          <dd>Generate a distribution of plausible reconstructions and assess predictive uncertainty alongside image quality.</dd>
+        </div>
+        <div>
+          <dt>Takeaway</dt>
+          <dd>This is ongoing research; evaluation is focused on reliability and hallucination risk, and no completed result or publication is claimed.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section">
+      <h2>Approach</h2>
+      <p>The project explores conditional generative models that reconstruct high-resolution MRI while retaining a distribution over plausible outputs. It builds on the uncertainty-aware principles developed in <a href="podiff.html">PODiff</a> and <a href="patch-podiff-vit.html">Patch-PODiff-ViT</a>, extending structured generative modelling to medical data.</p>
+      <p>Reconstruction and reliability are considered together so uncertainty information can indicate where generated anatomy may not be sufficiently supported by the available input.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Ongoing qualitative evaluation</h2>
+      <p>This in-progress example illustrates the current evaluation workflow. It is presented as a qualitative research artefact, not as a published benchmark result or completed clinical evidence.</p>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/medpodiff-uncertainty-decomposition.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/medpodiff-uncertainty-decomposition.png" alt="Coarse-fine brain-MRI decomposition showing ground truth, mean reconstruction, reconstruction error and uncertainty at total, coarse and fine scales" width="5640" height="3274" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Ongoing uncertainty analysis.</strong> Coarse–fine decomposition of ground truth, mean reconstruction, reconstruction error and predictive uncertainty for a representative brain-MRI example. This figure documents work in progress and is not presented as a published result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Evaluation</h2>
+      <p>Current evaluation studies reconstruction quality, calibrated predictive intervals, scale-dependent uncertainty and indicators of hallucination risk. The aim is to distinguish supported reconstruction detail from plausible-looking content that may not be justified by the measurements. The work remains in progress, so no completed performance result is reported here.</p>
+    </section>
+
+    <section class="project-section project-bibtex" aria-labelledby="medpodiff-bibtex">
+      <h2 id="medpodiff-bibtex">BibTeX</h2>
+      <p>Until a paper is released, cite medPODiff as an unpublished research project:</p>
+      <pre><code>@unpublished{jadhav2026medpodiff,
+  author = {Jadhav, Onkar},
+  title  = {{medPODiff}: Uncertainty-Aware Generative AI for
+            Brain-MRI Reconstruction and Hallucination-Risk Detection},
+  year   = {2026},
+  note   = {Ongoing research project; not yet published}
+}</code></pre>
+      <p class="project-table-note">This entry deliberately does not claim a venue, DOI or archived paper.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Research setting</h2>
+      <p>medPODiff is ongoing research at The University of Western Australia. Its current scope combines brain-MRI reconstruction, uncertainty-aware generative modelling and reliability assessment for medical-image super-resolution.</p>
+    </section>
+  </main>
+</body>
+</html>

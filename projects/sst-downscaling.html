@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sea-surface-temperature downscaling research by Dr Onkar Jadhav.">
+  <title>Residual correction neural nets: SST downscaling | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Climate modelling · Ocean AI · 2025</p>
+      <h1>Residual correction neural nets: SST downscaling</h1>
+      <p class="project-deck">Deep-learning methods for converting coarse seasonal forecasts into high-resolution coastal sea-surface-temperature information.</p>
+      <p class="project-authors"><a href="../index.html">Onkar Jadhav</a>, Tim French, Ivica Janeković, Nicole L. Jones, Matthew Rayson</p>
+      <p class="project-affiliation">The University of Western Australia</p>
+      <p class="project-venue">ESS Open Archive, 2025</p>
+      <div class="project-resource-links" aria-label="Project resources">
+        <a class="project-resource-link" href="https://doi.org/10.22541/essoar.175510661.11731470/v1" target="_blank" rel="noreferrer">Preprint</a>
+        <a class="project-resource-link" href="https://research-repository.uwa.edu.au/en/publications/deep-learning-based-statistical-downscaling-of-sea-surface-temper/" target="_blank" rel="noreferrer">UWA project record</a>
+      </div>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/sst-downscaling-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/sst-downscaling-comparison-web.jpg" alt="Sea-surface-temperature ground truth, model prediction and predictive uncertainty along the Western Australian coast" width="847" height="247" loading="eager" decoding="async"></a>
+        <figcaption>Related visual context: high-resolution reconstruction and predictive uncertainty from a later Patch-PODiff-ViT SST experiment along the Western Australian coast.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section project-abstract" aria-labelledby="sst-abstract">
+      <h2 id="sst-abstract">Abstract</h2>
+      <p>Global forecasts cannot resolve coastal ocean structure, while dynamical downscaling is prohibitively expensive for ensembles and long coastlines. This project combines a U-Net with a Residual Corrective Neural Network to iteratively refine ACCESS-S2 forecasts toward 2 km ROMS fields. Dynamically scaled residuals recover eddies and fronts, and a custom loss-assisted variant targets extremes absent from training data. Applied to Western Australia’s 2011 marine heatwave, the framework resolves fine-scale anomalies while balancing computational efficiency and local accuracy.</p>
+      <p>The study specifically treats ACCESS-S2 sea-surface-temperature forecasts as the coarse input and regional ROMS fields as the learning target, increasing horizontal detail from 25 km to 2 km along Western Australia. The resulting statistical workflow is intended to strengthen coastal forecasting while remaining efficient enough for management and marine-ecosystem applications.</p>
+      <p class="project-table-note">Read the complete abstract in the <a href="https://research-repository.uwa.edu.au/en/publications/deep-learning-based-statistical-downscaling-of-sea-surface-temper/" target="_blank" rel="noreferrer">official UWA research record</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-study">
+      <h2 id="sst-study">Research problem and study design</h2>
+      <p>Global seasonal forecasts represent basin-scale variability but do not resolve the coastal fronts, eddies and sharp near-shore gradients needed for regional decision-making. The study treats high-resolution ROMS output off Western Australia as the reference field and asks whether a statistical model can recover that structure from coarse ACCESS-S2 forecasts at a fraction of the cost of repeated dynamical downscaling.</p>
+      <dl class="project-highlights">
+        <div>
+          <dt>Low-resolution input</dt>
+          <dd>ACCESS-S2 ocean forecasts, including sea-surface temperature, salinity and mixed-layer depth, augmented with ERA5 surface-flux variables.</dd>
+        </div>
+        <div>
+          <dt>High-resolution target</dt>
+          <dd>Approximately 2 km ROMS sea-surface-temperature fields for the Western Australian coastal domain.</dd>
+        </div>
+        <div>
+          <dt>Evaluation</dt>
+          <dd>Models trained with the 2015–2020 dataset were evaluated over daily 2021 fields for the complete spatial domain.</dd>
+        </div>
+      </dl>
+
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/sst-downscaling-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/sst-downscaling-comparison-web.jpg" alt="Related Patch-PODiff-ViT example showing an SST ground-truth field, ensemble mean and predictive uncertainty along the Western Australian coast" width="847" height="247" loading="eager" decoding="async"></a>
+          <figcaption><strong>Related visual context—not a figure from the RCNN paper.</strong> A later Patch-PODiff-ViT SST experiment showing the ground-truth field, ensemble mean and predictive standard deviation for a representative Western Australian case. <a href="https://arxiv.org/html/2606.31290#S4.F5" target="_blank" rel="noreferrer">Source: Patch-PODiff-ViT paper, Figure 5</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-method">
+      <h2 id="sst-method">Methodology</h2>
+      <p>The baseline first interpolates the coarse forecast onto the ROMS grid. A U-Net then predicts an initial high-resolution solution. The Residual Corrective Neural Network (RCNN) is trained on the remaining error, <em>r</em> = <em>y</em> − <em>y</em><sub>initial</sub>, and adds that learned correction to the initial field. This decomposition lets the second network concentrate on coastal and fine-scale information that the first prediction misses.</p>
+      <p>The paper compares interpolation, a single U-Net and the full RCNN. Performance is reported with root-mean-square error (RMSE), the coefficient of determination (R²) and structural similarity (SSIM). Each entry below is the mean of the daily evaluation score over the full 2021 test year and entire study region.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-results">
+      <h2 id="sst-results">Results</h2>
+      <p>The residual-corrective model achieved the strongest result on every reported metric: it reduced RMSE relative to both interpolation and the single U-Net while increasing R² and SSIM.</p>
+
+      <div class="project-table-wrap" role="region" aria-label="Sea-surface-temperature downscaling model comparison" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 3.</strong> Performance of models trained on the 2015–2020 dataset and evaluated over the full 2021 test year.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">RMSE (°C) ↓</th>
+              <th scope="col">R² ↑</th>
+              <th scope="col">SSIM ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Interpolation</th>
+              <td>0.939</td>
+              <td>0.825</td>
+              <td>0.975</td>
+            </tr>
+            <tr>
+              <th scope="row">U-Net</th>
+              <td>0.515</td>
+              <td>0.911</td>
+              <td>0.983</td>
+            </tr>
+            <tr>
+              <th scope="row">RCNN</th>
+              <td><strong>0.389</strong></td>
+              <td><strong>0.955</strong></td>
+              <td><strong>0.998</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">RMSE is reported in degrees Celsius. R² and SSIM are dimensionless; arrows indicate the preferred direction. Values reproduce the paper exactly. <a href="https://doi.org/10.22541/essoar.175510661.11731470/v1" target="_blank" rel="noreferrer">Source: paper Table 3</a>.</p>
+
+      <p>Spatial comparisons in the paper show that the RCNN retains the broad forecast signal while recovering sharper coastal gradients than interpolation or the single U-Net. At the Shark Bay coastal location, the 2021 daily time-series evaluation also demonstrates that the correction follows seasonal and shorter-period variability.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-scope">
+      <h2 id="sst-scope">Scope and limitations</h2>
+      <p>The reported scores measure agreement with ROMS rather than direct observational truth. They apply to the Western Australian domain, the stated training period and a held-out 2021 test year; transfer to other coastlines, forcing products or climate regimes requires separate evaluation. The framework is therefore best read as a statistically efficient complement to regional ocean modelling, not a replacement for process-based simulation.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-technology">
+      <h2 id="sst-technology">Technology and data</h2>
+      <p>Python, PyTorch, xarray, NetCDF and Dask; ACCESS-S2 ocean forecasts; ERA5 surface-flux fields; high-resolution ROMS simulations; and high-performance computing workflows on Setonix and NCI/Gadi.</p>
+    </section>
+
+    <section class="project-section project-bibtex" aria-labelledby="sst-bibtex">
+      <h2 id="sst-bibtex">BibTeX</h2>
+      <pre><code>@techreport{Jadhav2025RCNNSST,
+  author      = {Jadhav, Onkar and French, Tim and Janekovi{\'c}, Ivica and Jones, Nicole and Rayson, Matt},
+  title       = {Deep Learning-Based Statistical Downscaling of Sea Surface Temperature Using a Residual Corrective Neural Network},
+  institution = {ESS Open Archive},
+  type        = {Working Paper},
+  year        = {2025},
+  month       = aug,
+  doi         = {10.22541/essoar.175510661.11731470/v1},
+  url         = {https://doi.org/10.22541/essoar.175510661.11731470/v1}
+}</code></pre>
+      <p class="project-table-note">Citation metadata from the <a href="https://research-repository.uwa.edu.au/en/publications/deep-learning-based-statistical-downscaling-of-sea-surface-temper/" target="_blank" rel="noreferrer">official UWA research record</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="sst-outputs">
+      <h2 id="sst-outputs">Research outputs</h2>
+      <div class="project-output-list">
+        <a href="https://huggingface.co/spaces/OnkaraJadhav/PatchPODiff-SST-Demo" target="_blank" rel="noreferrer">Live demo</a>
+        <a href="https://doi.org/10.22541/essoar.175510661.11731470/v1" target="_blank" rel="noreferrer">Preprint</a>
+        <a href="https://research-repository.uwa.edu.au/en/publications/deep-learning-based-statistical-downscaling-of-sea-surface-temper/" target="_blank" rel="noreferrer">UWA project record</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

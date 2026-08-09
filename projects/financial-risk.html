@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reduced-order modelling for financial risk research by Dr Onkar Jadhav.">
+  <title>Reduced-order modelling for financial risk | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Applied mathematics · European Industrial Doctorate</p>
+      <h1>Reduced-order modelling for financial risk</h1>
+      <p class="project-deck">Efficient, accuracy-controlled simulation of high-dimensional parametric models used in interest-rate and portfolio-risk analysis.</p>
+      <p class="project-authors">Andreas Binder · Onkar Jadhav · Volker Mehrmann</p>
+      <p class="project-affiliation">Technische Universität Berlin · MathConsult GmbH · Horizon 2020 ROMSOC</p>
+      <p class="project-venue">Journal of Mathematics in Industry · ETNA · 2021–2022</p>
+      <nav class="project-resource-links" aria-label="Project resources">
+        <a href="https://arxiv.org/abs/2002.11976" target="_blank" rel="noreferrer">Model-reduction paper</a>
+        <a href="https://arxiv.org/abs/2110.00774" target="_blank" rel="noreferrer">Error-analysis paper</a>
+        <a href="https://github.com/OnkaraJadhav/benchmarks-MOR-finance" target="_blank" rel="noreferrer">Code</a>
+        <a href="https://ecmiindmath.org/2019/04/04/model-order-reduction-in-computational-finance-lets-break-the-curse-of-dimensionality/" target="_blank" rel="noreferrer">European math community</a>
+      </nav>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/paper-figures/financial-risk-model-hierarchy.png" target="_blank" rel="noreferrer"><img src="../assets/projects/financial-risk-thumb.jpg" alt="Model hierarchy from the financial-risk paper, tracing the full mathematical model through discretisation and reduced-order approximation" width="572" height="440" loading="eager" decoding="async"></a>
+        <figcaption>Model hierarchy and error sources in reduced-order financial-risk analysis.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section">
+      <h2>Abstract</h2>
+      <p>This paper presents a model order reduction approach for large scale high dimensional parametric models arising in the analysis of financial risk. To understand the risks associated with a financial product, 
+        one has to perform several thousand computationally demanding simulations of the model which require efficient algorithms. We establish a model reduction approach based on a variant of the proper orthogonal decomposition 
+        method to generate small model approximations for the high dimensional parametric convection-diffusion-reaction partial differential equations. This approach requires to solve the full model at some selected parameter 
+        values to generate a reduced basis. We propose an adaptive greedy sampling technique based on surrogate modeling for the selection of the sample parameter set. The new technique is analyzed, implemented, and tested on 
+        industrial data of a floater with cap and floor under the Hull–White model. The results illustrate that the reduced model approach works well for short-rate models.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Introduction</h2>
+      <p>Risk measures such as historical and Monte Carlo value at risk require a financial product to be evaluated under thousands of parameter scenarios. When valuation depends on high-dimensional convection–diffusion–reaction PDEs, repeated full-order simulation becomes too slow for practical risk analysis.</p>
+      <div class="project-flow" role="img" aria-label="Parametric PDE simulations are compressed with POD and adaptive sampling to produce fast risk simulations">
+        <div class="project-flow-stage">
+          <strong>Parametric PDEs</strong>
+          <span>High-fidelity interest-rate product models</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>POD + adaptive sampling</strong>
+          <span>Reduced bases and informative parameter selection</span>
+        </div>
+        <b aria-hidden="true">→</b>
+        <div class="project-flow-stage">
+          <strong>Fast risk simulation</strong>
+          <span>Repeated evaluation with controlled total error</span>
+        </div>
+      </div>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/financial-risk-model-hierarchy.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/financial-risk-model-hierarchy.png" alt="Paper diagram tracing a real phenomenon through a partial differential equation and discretised model to a reduced model, with modelling, discretisation, reduced-model, POD and sampling errors" width="1560" height="1200" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 3.1.</strong> A model hierarchy showing errors arising in the analysis of the mathematical model. Source: <a href="https://doi.org/10.1553/etna_vol55s469" target="_blank" rel="noreferrer">Binder, Jadhav and Mehrmann (2022)</a>.</figcaption>
+        </figure>
+      </div>
+      <dl class="project-highlights">
+        <div>
+          <dt>Goal</dt>
+          <dd>Make repeated valuation across thousands of financial-risk scenarios fast enough for practical analysis.</dd>
+        </div>
+        <div>
+          <dt>Key idea</dt>
+          <dd>Compress full-order solutions with POD and select informative parameter samples through adaptive, surrogate-assisted greedy search.</dd>
+        </div>
+        <div>
+          <dt>Takeaway</dt>
+          <dd>Compact models delivered substantial speed-up for the studied Hull–White products while supporting a user-defined total-error tolerance.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section">
+      <h2>Methodology</h2>
+      <p>High-fidelity solution snapshots were compressed using Proper Orthogonal Decomposition and singular value decomposition to construct a low-dimensional reduced basis. A surrogate-assisted greedy algorithm selected informative parameter samples rather than filling the parameter space uniformly. Projection onto the reduced basis then replaced the original system with a much smaller model.</p>
+      <p>The framework separated total error into discretisation error from the full numerical model, projection error from model reduction and parameter-sampling error. This decomposition allowed the method to select a reduced model whose estimated total error remained below a user-defined tolerance.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Results and outcomes</h2>
+      <p>The methods were evaluated on industrial interest-rate products, including a floater with cap and floor and a puttable steepener under Hull–White models. The reduced models delivered substantial speed-up while maintaining the accuracy required for repeated risk calculations.</p>
+      <ul class="result-list">
+        <li>Adaptive sampling reduced the need for uniformly distributed full-order simulations.</li>
+        <li>Separate error contributions supported accuracy-controlled model selection.</li>
+        <li>The framework was demonstrated on practical short-rate product models.</li>
+      </ul>
+
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/financial-risk-error-hierarchy.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/financial-risk-error-hierarchy.png" alt="Quantified model hierarchy showing discretisation, reduced-model, POD and sampling errors and a total error of approximately 6.479 times ten to the minus four" width="1460" height="968" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 4.12.</strong> Model hierarchy showing errors arising in the analysis of the mathematical model. Source: <a href="https://doi.org/10.1553/etna_vol55s469" target="_blank" rel="noreferrer">Binder, Jadhav and Mehrmann (2022)</a>.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Computational performance</h3>
+      <p>For 10,000 parameter scenarios, the paper reports reduced-model evaluation times eight to ten times faster than the full model. Including basis-generation time, the classical greedy models were seven to nine times faster and the adaptive greedy models were six to eight times faster.</p>
+      <div class="project-table-wrap" role="region" aria-label="Evaluation time table" tabindex="0">
+        <table class="project-data-table">
+          <caption>Table 4.6. Evaluation time.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Algorithm</th>
+              <th scope="col">Model</th>
+              <th scope="col">Eva. time, single ρ<sub>s</sub></th>
+              <th scope="col">Total Eva. time (<var>T</var><sub>eva</sub>)</th>
+              <th scope="col">Total time, <var>T</var><sub>Q</sub> + <var>T</var><sub>eva</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>FM, <var>M</var> = 1600</td>
+              <td>1.9136 s</td>
+              <td>19316.5 s</td>
+              <td>19316.5 s</td>
+            </tr>
+            <tr>
+              <td>Classical greedy sampling</td>
+              <td>RM, <var>d</var> = 5</td>
+              <td>0.198 s</td>
+              <td>1975.31 s</td>
+              <td>2253.7 s</td>
+            </tr>
+            <tr>
+              <td>Classical greedy sampling</td>
+              <td>RM, <var>d</var> = 10</td>
+              <td>0.268 s</td>
+              <td>2681.45 s</td>
+              <td>2959.9 s</td>
+            </tr>
+            <tr>
+              <td>Adaptive greedy sampling</td>
+              <td>RM, <var>d</var> = 5</td>
+              <td>0.214 s</td>
+              <td>2143.47 s</td>
+              <td>2531.1 s</td>
+            </tr>
+            <tr>
+              <td>Adaptive greedy sampling</td>
+              <td>RM, <var>d</var> = 10</td>
+              <td>0.263 s</td>
+              <td>2671.30 s</td>
+              <td>3058.9 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Source: Table 4.6 in <a href="https://doi.org/10.1553/etna_vol55s469" target="_blank" rel="noreferrer"><em>Error Analysis of a Model Order Reduction Framework for Financial Risk Analysis</em></a>. FM denotes the full model; RM denotes a reduced model.</p>
+
+      <h3>Puttable-steepener scenarios</h3>
+      <p>The reduced model and the commercial UnRisk software were evaluated over 10,000 scenarios. The reported favourable, moderate and unfavourable outcomes correspond to the 90th, 50th and 10th percentiles, respectively.</p>
+      <div class="project-table-wrap" role="region" aria-label="Puttable-steepener results table" tabindex="0">
+        <table class="project-data-table">
+          <caption>Table 4.7. Results for the puttable steepener.</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Performance scenario</th>
+              <th scope="colgroup" colspan="2">5 years</th>
+              <th scope="colgroup" colspan="2">10 years</th>
+            </tr>
+            <tr>
+              <th scope="col">RM</th>
+              <th scope="col">UnRisk</th>
+              <th scope="col">RM</th>
+              <th scope="col">UnRisk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Favorable (90th percentile)</th>
+              <td>0.983</td>
+              <td>0.972</td>
+              <td>1.001</td>
+              <td>0.994</td>
+            </tr>
+            <tr>
+              <th scope="row">Moderate (50th percentile)</th>
+              <td>0.931</td>
+              <td>0.926</td>
+              <td>0.940</td>
+              <td>0.934</td>
+            </tr>
+            <tr>
+              <th scope="row">Unfavorable (10th percentile)</th>
+              <td>0.907</td>
+              <td>0.904</td>
+              <td>0.912</td>
+              <td>0.919</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Source: Table 4.7 in <a href="https://doi.org/10.1553/etna_vol55s469" target="_blank" rel="noreferrer"><em>Error Analysis of a Model Order Reduction Framework for Financial Risk Analysis</em></a>. Values are reproduced as reported in the paper.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Technology and research setting</h2>
+      <p>This European Industrial Doctorate was conducted between Technische Universität Berlin and MathConsult GmbH under the EU Horizon 2020 ROMSOC network. Core methods included parametric PDEs, POD/SVD, adaptive greedy sampling, optimisation, surrogate modelling and numerical error analysis.</p>
+    </section>
+
+      <section class="project-section project-bibtex" aria-labelledby="financial-risk-bibtex">
+      <h2 id="financial-risk-bibtex">BibTeX</h2>
+      <pre><code>@article{binder2021model,
+  author  = {Binder, Andreas and Jadhav, Onkar and Mehrmann, Volker},
+  title   = {Model order reduction for the simulation of parametric interest rate models in financial risk analysis},
+  journal = {Journal of Mathematics in Industry},
+  year    = {2021},
+  volume  = {11},
+  pages   = {8},
+  doi     = {10.1186/s13362-021-00105-8},
+  url     = {https://doi.org/10.1186/s13362-021-00105-8}
+}</code></pre>
+    </section>
+
+    <section class="project-section">
+      <h2>Research outputs</h2>
+      <ul class="result-list">
+        <li><a href="https://doi.org/10.1186/s13362-021-00105-8" target="_blank" rel="noreferrer">Model order reduction for the simulation of parametric interest rate models in financial risk analysis</a>, <em>Journal of Mathematics in Industry</em> (2021).</li>
+        <li><a href="https://doi.org/10.1553/etna_vol55s469" target="_blank" rel="noreferrer">Error analysis of a model order reduction framework for financial risk analysis</a>, <em>Electronic Transactions on Numerical Analysis</em> 55 (2022).</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

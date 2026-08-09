@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Patch-PODiff-ViT research project by Dr Onkar Jadhav.">
+  <title>Patch-PODiff-ViT | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Generative modelling · Vision Transformers · 2026</p>
+      <h1>Patch-PODiff-ViT</h1>
+      <p class="project-deck">Structured latent diffusion with patchwise POD for super-resolution and uncertainty quantification.</p>
+      <p class="project-authors"><a href="../index.html">Onkar Jadhav</a>, Tim French, Matthew Rayson, Nicole L. Jones</p>
+      <p class="project-affiliation">The University of Western Australia</p>
+      <p class="project-venue">arXiv preprint, 2026</p>
+      <div class="project-resource-links" aria-label="Project resources">
+        <a class="project-resource-link" href="https://arxiv.org/abs/2606.31290" target="_blank" rel="noreferrer">Preprint</a>
+        <a class="project-resource-link" href="https://github.com/OnkaraJadhav/PatchPODiff-SST" target="_blank" rel="noreferrer">Code</a>
+        <a class="project-resource-link" href="https://huggingface.co/spaces/OnkaraJadhav/PatchPODiff-SST-Demo" target="_blank" rel="noreferrer">Live demo</a>
+      </div>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/patch-podiff-workflow.png" target="_blank" rel="noreferrer"><img src="../assets/projects/patch-podiff-workflow-web.jpg" alt="Patch-PODiff-ViT framework thumbnail showing patchwise POD encoding, latent diffusion and reconstruction" width="997" height="462" loading="eager" decoding="async"></a>
+        <figcaption>Patch-PODiff-ViT framework at a glance.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section" aria-labelledby="patch-podiff-abstract">
+      <h2 id="patch-podiff-abstract">Abstract</h2>
+      <p>Diffusion models enable probabilistic super-resolution and conditional generation, but pixel-space methods are computationally expensive and learned latent spaces often lack interpretable uncertainty quantification. We introduce Patch-PODiff-ViT, 
+        a structured latent diffusion framework in which the latent space is defined by patchwise Proper Orthogonal Decomposition (POD), a fixed linear orthonormal basis over local patches, rather than learned by a nonlinear autoencoder. This yields low-dimensional, variance-ordered tokens that preserve spatial structure and enable efficient diffusion in a structured low-dimensional latent space with a Vision Transformer. Because the decoder is fixed, linear, and orthonormal, latent coefficient uncertainty can be propagated directly to physical-space predictive variance, enabling analytic propagation of predictive variance through the linear decoder without Monte Carlo estimation in pixel space. 
+        Across sea surface temperature, medical imaging, and natural images, the method achieves strong reconstruction with fewer parameters and lower memory, while producing well-calibrated spatial uncertainty that closely matches empirical ensembles.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="patch-podiff-introduction">
+      <h2 id="patch-podiff-introduction">Introduction</h2>
+      <p>A single global POD basis is efficient but can under-represent local structures when datasets contain heterogeneous spatial patterns. Scientific and medical images also require uncertainty at the pixel or physical-location level, where repeated Monte Carlo decoding can become expensive.</p>
+      <figure class="project-teaser">
+        <a href="../assets/projects/patch-podiff-workflow.png" target="_blank" rel="noreferrer"><img src="../assets/projects/patch-podiff-workflow-web.jpg" alt="Patch-PODiff-ViT pipeline from low-resolution inputs through patchwise POD encoding, latent diffusion and decoding" width="997" height="462" loading="eager" decoding="async"></a>
+        <figcaption>Patch-PODiff-ViT conditional super-resolution pipeline. Source: Figure 1 of the <a href="https://arxiv.org/abs/2606.31290" target="_blank" rel="noreferrer">open arXiv preprint</a>.</figcaption>
+      </figure>
+      <dl class="project-highlights">
+        <div>
+          <dt>Goal</dt>
+          <dd>Preserve local image structure while making uncertainty-aware super-resolution compact enough for scientific and medical applications.</dd>
+        </div>
+        <div>
+          <dt>Key idea</dt>
+          <dd>Represent local patches as variance-ordered orthonormal tokens and model their interactions with a conditional Vision Transformer.</dd>
+        </div>
+        <div>
+          <dt>Takeaway</dt>
+          <dd>The fixed linear decoder makes it possible to propagate predictive variance analytically from latent coefficients into physical space.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section" aria-labelledby="patch-podiff-methodology">
+      <h2 id="patch-podiff-methodology">Methodology</h2>
+      <p>Patch-PODiff-ViT divides each high-resolution field into local patches and constructs an orthonormal POD basis for the patch representation. The resulting low-dimensional tokens retain local spatial information. A conditional Vision Transformer models interactions between tokens and performs diffusion in this structured latent space.</p>
+      <p>Because reconstruction uses a fixed linear orthonormal decoder, coefficient-space predictive variance can be propagated analytically into pixel space. This provides spatial uncertainty maps without estimating every statistic through repeated nonlinear decoding.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="patch-podiff-results">
+      <h2 id="patch-podiff-results">Results and significance</h2>
+      <ul class="project-result-list">
+        <li>Patchwise, variance-ordered latent tokens that preserve local structure.</li>
+        <li>A Vision Transformer denoiser for interactions across spatial patches.</li>
+        <li>Analytical propagation of predictive variance through the fixed decoder.</li>
+        <li>A unified evaluation across sea-surface temperature, medical imaging and natural images.</li>
+      </ul>
+      <p>The method achieved strong reconstruction with fewer parameters and lower memory use while producing spatial uncertainty that closely followed empirical ensembles. It extends structured scientific diffusion beyond a single domain and supports applications where calibrated uncertainty is essential.</p>
+
+      <h3>Reconstruction across domains</h3>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/patch-podiff-domain-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/patch-podiff-domain-comparison.png" alt="Qualitative super-resolution comparison across sea-surface temperature, chest X-ray and face-image datasets" width="996" height="994" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 2.</strong> Qualitative comparison across three domains. Columns show the low-resolution input, U-Net, PixelDiff, VAE-LDM, Patch-PODiff-ViT and ground truth. Rows compare full reconstructions and absolute errors for SST, Chest X-ray and FFHQ. <a href="https://arxiv.org/html/2606.31290#S4.F2" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="project-table-wrap" role="region" aria-label="Patch-PODiff-ViT reconstruction quality across datasets" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 1.</strong> Reconstruction quality across three datasets. Lower is better for RMSE, LPIPS and FID; higher is better for PSNR and SSIM.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Patch-PODiff-ViT</th>
+              <th scope="col">VAE-LDM</th>
+              <th scope="col">DiT</th>
+              <th scope="col">PixelDiff</th>
+              <th scope="col">U-Net</th>
+              <th scope="col">Fullfield-PODiff</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="project-table-group"><th scope="rowgroup" colspan="7">SST (Sea Surface Temperature)</th></tr>
+            <tr><th scope="row">RMSE ↓</th><td><strong>0.0030</strong></td><td>0.0041</td><td>0.0040</td><td>0.0049</td><td>0.0093</td><td>0.0049</td></tr>
+            <tr><th scope="row">PSNR ↑</th><td><strong>50.43</strong></td><td>47.73</td><td>47.95</td><td>46.23</td><td>40.63</td><td>46.22</td></tr>
+            <tr><th scope="row">SSIM ↑</th><td><strong>0.9888</strong></td><td>0.9799</td><td>0.9707</td><td>0.9713</td><td>0.9589</td><td>0.9690</td></tr>
+            <tr><th scope="row">LPIPS ↓</th><td><strong>0.0131</strong></td><td>0.0201</td><td>0.0169</td><td>0.0234</td><td>0.0295</td><td>0.0267</td></tr>
+            <tr><th scope="row">FID ↓</th><td><strong>3.986</strong></td><td>5.90</td><td>5.01</td><td>8.46</td><td>11.96</td><td>8.49</td></tr>
+            <tr class="project-table-group"><th scope="rowgroup" colspan="7">Chest X-ray</th></tr>
+            <tr><th scope="row">RMSE ↓</th><td><strong>0.0065</strong></td><td>0.0087</td><td>0.0081</td><td>0.0098</td><td>0.0133</td><td>0.0092</td></tr>
+            <tr><th scope="row">PSNR ↑</th><td><strong>42.98</strong></td><td>39.11</td><td>41.21</td><td>37.64</td><td>34.52</td><td>35.75</td></tr>
+            <tr><th scope="row">SSIM ↑</th><td><strong>0.9885</strong></td><td>0.9790</td><td>0.9632</td><td>0.9743</td><td>0.9423</td><td>0.9699</td></tr>
+            <tr><th scope="row">LPIPS ↓</th><td><strong>0.0201</strong></td><td>0.0298</td><td>0.0281</td><td>0.0310</td><td>0.0422</td><td>0.0307</td></tr>
+            <tr><th scope="row">FID ↓</th><td><strong>6.0152</strong></td><td>8.17</td><td>7.01</td><td>11.44</td><td>13.65</td><td>9.26</td></tr>
+            <tr class="project-table-group"><th scope="rowgroup" colspan="7">FFHQ (Face Images)</th></tr>
+            <tr><th scope="row">RMSE ↓</th><td><strong>0.0109</strong></td><td>0.0178</td><td>0.0121</td><td>0.0147</td><td>0.0361</td><td>0.0154</td></tr>
+            <tr><th scope="row">PSNR ↑</th><td><strong>39.15</strong></td><td>36.44</td><td>38.04</td><td>37.87</td><td>32.54</td><td>37.15</td></tr>
+            <tr><th scope="row">SSIM ↑</th><td><strong>0.9522</strong></td><td>0.9321</td><td>0.9432</td><td>0.9411</td><td>0.9255</td><td>0.9358</td></tr>
+            <tr><th scope="row">LPIPS ↓</th><td><strong>0.0300</strong></td><td>0.0561</td><td>0.0377</td><td>0.0427</td><td>0.0584</td><td>0.0471</td></tr>
+            <tr><th scope="row">FID ↓</th><td><strong>9.168</strong></td><td>11.98</td><td>10.04</td><td>10.11</td><td>16.18</td><td>12.08</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Results are averages over three seed runs; the paper reports standard deviations separately in Appendix Table 5. Bold values reproduce the best entries in the original table. <a href="https://arxiv.org/html/2606.31290#S4.T1" target="_blank" rel="noreferrer">Source: paper Table 1</a>.</p>
+
+      <h3>Uncertainty quantification</h3>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/uncertainty-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/uncertainty-comparison.png" alt="Analytic and empirical predictive standard deviation maps for Patch-PODiff-ViT on sea-surface temperature with their difference" width="797" height="296" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 3.</strong> Analytic versus empirical uncertainty on SST. The analytic standard deviation from the linear propagation formula closely matches the empirical standard deviation from 100 samples (Pearson correlation r = 0.983); the right panel shows their difference. <a href="https://arxiv.org/html/2606.31290#S4.F3" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/patch-podiff-reliability.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/patch-podiff-reliability.png" alt="Reliability diagrams for Patch-PODiff-ViT and comparison models on SST, FFHQ and Chest X-ray" width="847" height="259" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 4.</strong> Reliability diagrams comparing empirical and nominal coverage for SST, FFHQ and Chest X-ray. The dashed line denotes perfect calibration. <a href="https://arxiv.org/html/2606.31290#S4.F4" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/sst-downscaling-comparison.png" target="_blank" rel="noreferrer"><img src="../assets/projects/sst-downscaling-comparison.png" alt="Ground-truth SST field, Patch-PODiff-ViT ensemble mean and predictive standard deviation" width="847" height="247" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 5.</strong> SST ensemble application: ground truth, Patch-PODiff-ViT ensemble mean and predictive standard deviation in °C. Higher uncertainty is concentrated along coastal areas and strong thermal gradients. <a href="https://arxiv.org/html/2606.31290#S4.F5" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Computational efficiency</h3>
+      <div class="project-table-wrap" role="region" aria-label="Patch-PODiff-ViT computational cost comparison" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 2.</strong> Computational cost comparison across diffusion models.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Parameters (M)</th>
+              <th scope="col">Training (h)</th>
+              <th scope="col">GPU memory (GB)</th>
+              <th scope="col">Inference (s)</th>
+              <th scope="col">M=100 ensemble (s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Patch-PODiff-ViT</th><td><strong>70</strong></td><td><strong>8.7</strong></td><td><strong>8.6</strong></td><td><strong>0.109</strong></td><td><strong>11.036</strong></td></tr>
+            <tr><th scope="row">VAE-LDM</th><td>220</td><td>30.6</td><td>16.1</td><td>0.255</td><td>26.038</td></tr>
+            <tr><th scope="row">DiT</th><td>75</td><td>10.2</td><td>9.2</td><td>0.112</td><td>11.855</td></tr>
+            <tr><th scope="row">PixelDiff</th><td>160</td><td>26.8</td><td>12.3</td><td>1.800</td><td>189.530</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">The final column reports generation of a 100-member ensemble. <a href="https://arxiv.org/html/2606.31290#S4.T2" target="_blank" rel="noreferrer">Source: paper Table 2</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="patch-podiff-technology">
+      <h2 id="patch-podiff-technology">Technology and data</h2>
+      <p>Python, PyTorch, Vision Transformers, patchwise POD, diffusion models, sea-surface-temperature datasets, MRI/X-ray imagery and natural-image benchmarks.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="patch-podiff-outputs">
+      <h2 id="patch-podiff-outputs">Research outputs</h2>
+      <div class="project-output-list">
+        <a href="https://arxiv.org/abs/2606.31290" target="_blank" rel="noreferrer">Preprint</a>
+        <a href="https://github.com/OnkaraJadhav" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://huggingface.co/spaces/OnkaraJadhav/PatchPODiff-SST-Demo" target="_blank" rel="noreferrer">Live demo</a>
+      </div>
+    </section>
+
+    <section class="project-section project-bibtex" aria-labelledby="patch-podiff-bibtex">
+      <h2 id="patch-podiff-bibtex">BibTeX</h2>
+      <p>Cite the arXiv preprint:</p>
+      <pre><code>@misc{jadhav2026patchpodiffvit,
+  title         = {{Patch-PODiff-ViT}: Structured Latent Diffusion
+                   with Patchwise POD for Super-Resolution and
+                   Uncertainty Quantification},
+  author        = {Jadhav, Onkar and French, Tim and Rayson, Matthew
+                   and Jones, Nicole L.},
+  year          = {2026},
+  eprint        = {2606.31290},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2606.31290},
+  url           = {https://arxiv.org/abs/2606.31290}
+}</code></pre>
+    </section>
+  </main>
+</body>
+</html>

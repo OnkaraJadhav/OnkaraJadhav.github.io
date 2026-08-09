@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PODiff research project by Dr Onkar Jadhav.">
+  <title>PODiff | Onkar Jadhav</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../project-frame.js" defer></script>
+</head>
+<body class="project-site">
+  <header class="project-topbar">
+    <nav class="project-topbar-inner" aria-label="Project navigation">
+      <a href="../index.html#projects">← Back to Research</a>
+      <a href="../index.html">Onkar Jadhav</a>
+    </nav>
+  </header>
+
+  <main class="project-page project-landing">
+    <header class="project-hero">
+      <p class="project-kicker">Scientific machine learning · Generative AI · 2026</p>
+      <h1>PODiff</h1>
+      <p class="project-deck">Latent diffusion in Proper Orthogonal Decomposition space for efficient, interpretable scientific super-resolution.</p>
+      <p class="project-authors"><a href="../index.html">Onkar Jadhav</a>, Tim French, Matthew Rayson, Nicole L. Jones</p>
+      <p class="project-affiliation">The University of Western Australia</p>
+      <p class="project-venue">International Conference on Machine Learning (ICML), 2026</p>
+      <div class="project-resource-links" aria-label="Project resources">
+        <a class="project-resource-link" href="https://openreview.net/forum?id=xCnJEgFKVC" target="_blank" rel="noreferrer">Paper</a>
+        <a class="project-resource-link" href="https://arxiv.org/abs/2605.03399" target="_blank" rel="noreferrer">arXiv</a>
+        <a class="project-resource-link" href="https://github.com/OnkaraJadhav/PODiff" target="_blank" rel="noreferrer">Code</a>
+        <a class="project-resource-link" href="https://huggingface.co/spaces/OnkaraJadhav/PatchPODiff-SST-Demo" target="_blank" rel="noreferrer">Live demo</a>
+      </div>
+      <!-- <figure class="project-hero-thumbnail">
+        <a href="../assets/projects/PODiff_simplified.png" target="_blank" rel="noreferrer"><img src="../assets/projects/PODiff_simplified.png" alt="PODiff framework thumbnail showing conditioning, diffusion in POD coefficient space, reconstruction and uncertainty quantification" width="967" height="500" loading="eager" decoding="async"></a>
+        <figcaption>PODiff framework at a glance.</figcaption>
+      </figure> -->
+    </header>
+
+    <section class="project-section" aria-labelledby="podiff-abstract">
+      <h2 id="podiff-abstract">Abstract</h2>
+      <p>Probabilistic super-resolution of high-dimensional spatial fields using diffusion models is often computationally prohibitive due to the cost of operating directly in pixel space. We propose PODiff, a structured conditional generative framework that performs diffusion in a fixed, variance-ordered Proper Orthogonal Decomposition (POD) coefficient space, exploiting the orthogonality of POD modes to impose an interpretable, variance-ordered latent geometry. This design enables efficient ensemble generation, preserves dominant spatial structure, and yields spatially interpretable, well-calibrated uncertainty at substantially lower computational cost. We evaluate PODiff on sea surface temperature downscaling over the West Australian coast and on a controlled advection--diffusion benchmark. PODiff achieves reconstruction accuracy comparable to pixel-space and learned-latent diffusion while using a substantially smaller structured latent space, requiring significantly less memory, and producing more 
+        reliable uncertainty estimates than deterministic and Monte Carlo Dropout baselines.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="podiff-introduction">
+      <h2 id="podiff-introduction">Introduction</h2>
+      <p>Scientific super-resolution is not only a reconstruction problem. A useful model must also represent the range of plausible fine-scale states consistent with a coarse input. Pixel-space diffusion can generate such ensembles, but it carries a high memory and inference cost for large spatial fields. Autoencoder-based latent diffusion is cheaper, although a learned nonlinear latent space makes individual coordinates—and their uncertainty—hard to interpret physically.</p>
+      <figure class="project-teaser">
+        <img src="../assets/projects/PODiff_simplified.png" alt="Simplified PODiff workflow showing low-resolution conditioning, diffusion in POD coefficient space, reconstruction and uncertainty quantification" width="967" height="500" loading="eager" decoding="async">
+        <figcaption><strong>Simplified PODiff framework.</strong> Conditional diffusion operates in a compact, variance-ordered POD space before reconstruction and ensemble uncertainty quantification.</figcaption>
+      </figure>
+      <dl class="project-highlights">
+        <div>
+          <dt>Goal</dt>
+          <dd>Generate plausible high-resolution scientific fields and spatial uncertainty efficiently from coarse observations.</dd>
+        </div>
+        <div>
+          <dt>Key idea</dt>
+          <dd>Perform conditional diffusion in a fixed, variance-ordered POD coefficient space and reconstruct samples through the same orthonormal basis.</dd>
+        </div>
+        <div>
+          <dt>Takeaway</dt>
+          <dd>A compact and physically interpretable latent representation supports efficient ensembles and well-calibrated uncertainty at lower computational cost.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-section" aria-labelledby="podiff-methodology">
+      <h2 id="podiff-methodology">Methodology</h2>
+      <p>PODiff first computes a fixed Proper Orthogonal Decomposition basis from high-resolution training fields. Fine-scale targets are projected into variance-ordered POD coefficients, and a conditional diffusion model learns to generate those coefficients from a coarse observation. Reverse-diffusion samples are decoded through the same orthonormal basis to produce an ensemble of high-resolution fields.</p>
+      <p>This construction separates spatial representation from probabilistic generation. Dominant modes capture coherent large-scale structure, while later modes represent progressively finer variability.</p>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/podiff-modes.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/podiff-modes.png" alt="Temporal mean sea-surface-temperature field, selected POD modes, and explained-variance spectrum" width="997" height="373" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 6.</strong> Temporal mean SST field (left), selected POD spatial modes (Modes 1, 5, 10, 20, and 40), and the associated explained-variance spectrum with cumulative variance. Lower-index modes capture dominant large-scale structure, while higher-index modes exhibit increasingly localised spatial variability. <a href="https://arxiv.org/html/2605.03399#A1.F6" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="podiff-results">
+      <h2 id="podiff-results">Results and significance</h2>
+      <ul class="project-result-list">
+        <li>An interpretable latent geometry whose coordinates correspond to ordered physical modes rather than learned features.</li>
+        <li>Substantially lower memory and computational cost than direct pixel-space diffusion.</li>
+        <li>Direct analysis of mode-wise and spatial predictive uncertainty.</li>
+        <li>A common framework for Western Australian sea-surface-temperature downscaling and a controlled advection–diffusion benchmark.</li>
+      </ul>
+      <p>PODiff achieved reconstruction quality comparable to pixel-space diffusion while using less memory and producing better-calibrated uncertainty than deterministic and Monte Carlo Dropout baselines. The work was accepted at ICML 2026 and provides a reusable route for probabilistic super-resolution of high-dimensional scientific fields.</p>
+
+      <h3>Reconstruction accuracy</h3>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/podiff-sst-reconstruction.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/podiff-sst-reconstruction.png" alt="Qualitative comparison of U-Net, RandOrthDiff and PODiff sea-surface-temperature reconstructions with ROMS ground truth and signed errors" width="946" height="728" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 2.</strong> Qualitative comparison of SST downscaling methods for 31 January 2011. The top row shows U-Net, RandOrthDiff-K40, PODiff-K40 and ROMS ground truth; the bottom row shows the corresponding signed reconstruction errors. PODiff-K40 has the lowest errors, particularly near strong thermal gradients and the coast. <a href="https://arxiv.org/html/2605.03399#S4.F2" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="project-table-wrap" role="region" aria-label="PODiff SST reconstruction results" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 1.</strong> Reconstruction error metrics for SST downscaling. Lower values indicate better performance.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">RMSE</th>
+              <th scope="col">MAE</th>
+              <th scope="col">Extreme RMSE</th>
+              <th scope="col">Extreme MAE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">PODiff-K40</th><td><strong>0.3923</strong></td><td><strong>0.2976</strong></td><td><strong>0.4836</strong></td><td><strong>0.3537</strong></td></tr>
+            <tr><th scope="row">PODiff-K20</th><td>0.5171</td><td>0.3923</td><td>0.6373</td><td>0.4661</td></tr>
+            <tr><th scope="row">PODiff-K10</th><td>0.7725</td><td>0.5861</td><td>0.9521</td><td>0.6964</td></tr>
+            <tr><th scope="row">POD-proj</th><td>0.7084</td><td>0.5223</td><td>0.8896</td><td>0.6305</td></tr>
+            <tr><th scope="row">PixelDiff</th><td>0.4118</td><td>0.3158</td><td>0.4899</td><td>0.3600</td></tr>
+            <tr><th scope="row">U-Net</th><td>0.6788</td><td>0.5141</td><td>0.8366</td><td>0.6109</td></tr>
+            <tr><th scope="row">U-Net (reduced)</th><td>0.6819</td><td>0.5273</td><td>0.8415</td><td>0.6111</td></tr>
+            <tr><th scope="row">RBF</th><td>0.7784</td><td>0.5804</td><td>0.7899</td><td>0.5936</td></tr>
+            <tr><th scope="row">RandOrthDiff</th><td>0.9987</td><td>0.7577</td><td>1.2309</td><td>0.9003</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Values are in °C and are averaged over all 365 test days in 2011; extreme events are climatological 90th-percentile exceedances. Standard deviations across five training runs are below 0.01 for all models. <a href="https://arxiv.org/html/2605.03399#S4.T1" target="_blank" rel="noreferrer">Source: paper Table 1</a>.</p>
+
+      <h3>Uncertainty quantification</h3>
+      <div class="project-figure-grid">
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/podiff-reliability.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/podiff-reliability.png" alt="PODiff empirical coverage plotted against nominal confidence level" width="598" height="446" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 3.</strong> Reliability curves for PODiff, computed from ensembles of 100 samples per day and averaged over 20 randomly selected test days. The thick curve is the mean reliability; thin curves show individual days. <a href="https://arxiv.org/html/2605.03399#S4.F3" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+        <figure class="project-paper-figure">
+          <a href="../assets/projects/paper-figures/podiff-spatial-uncertainty.png" target="_blank" rel="noreferrer"><img src="../assets/projects/paper-figures/podiff-spatial-uncertainty.png" alt="Spatial distribution of PODiff predictive uncertainty over the Western Australian sea-surface-temperature domain" width="996" height="339" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Figure 4.</strong> Spatial distribution of predictive uncertainty, shown as the posterior standard deviation averaged over 20 randomly selected test days with 100 samples per day. <a href="https://arxiv.org/html/2605.03399#S4.F4" target="_blank" rel="noreferrer">Source</a>.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Computational efficiency</h3>
+      <div class="project-table-wrap" role="region" aria-label="PODiff computational cost comparison" tabindex="0">
+        <table class="project-data-table">
+          <caption><strong>Table 3.</strong> Computational cost for SST downscaling at 640 × 480 resolution.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Parameters</th>
+              <th scope="col">Peak GPU memory</th>
+              <th scope="col">Training time</th>
+              <th scope="col">Inference / sample</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">U-Net</th><td>33M</td><td>8.8 GB</td><td>8.2 h</td><td><strong>0.05 s</strong></td></tr>
+            <tr><th scope="row">PODiff (K=40)</th><td><strong>0.20M</strong></td><td><strong>1.4 GB</strong></td><td><strong>3.8 h</strong></td><td>0.08 s</td></tr>
+            <tr><th scope="row">RandOrthDiff (K=40)</th><td><strong>0.20M</strong></td><td><strong>1.4 GB</strong></td><td><strong>3.8 h</strong></td><td>0.08 s</td></tr>
+            <tr><th scope="row">PixelDiff</th><td>33M</td><td>12.5 GB</td><td>48 h</td><td>1.24 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="project-table-note">Diffusion-model inference includes all denoising steps; U-Net inference is one deterministic forward pass. Measurements were made on AMD Instinct MI250X GPUs on Setonix. <a href="https://arxiv.org/html/2605.03399#S4.T3" target="_blank" rel="noreferrer">Source: paper Table 3</a>.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="podiff-technology">
+      <h2 id="podiff-technology">Technology and data</h2>
+      <p>Python, PyTorch, diffusion models, POD/SVD, xarray, NetCDF, Western Australian sea-surface-temperature fields, Setonix and NCI/Gadi HPC environments.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="podiff-outputs">
+      <h2 id="podiff-outputs">Research outputs</h2>
+      <div class="project-output-list">
+        <a href="https://openreview.net/forum?id=xCnJEgFKVC" target="_blank" rel="noreferrer">Paper</a>
+        <a href="https://arxiv.org/abs/2605.03399" target="_blank" rel="noreferrer">arXiv</a>
+        <a href="https://github.com/OnkaraJadhav/PODiff" target="_blank" rel="noreferrer">Code</a>
+        <a href="https://huggingface.co/spaces/OnkaraJadhav/PatchPODiff-SST-Demo" target="_blank" rel="noreferrer">Live demo</a>
+      </div>
+      <figure class="project-output-figure">
+        <a href="../assets/PODiff_ICML_2026_Poster.png" target="_blank" rel="noreferrer"><img class="poster-preview" src="../assets/PODiff_ICML_2026_Poster-web.jpg" alt="PODiff ICML 2026 poster" width="1200" height="675" loading="lazy" decoding="async"></a>
+        <figcaption>ICML 2026 poster summarising the PODiff formulation, SST experiments and uncertainty evaluation.</figcaption>
+      </figure>
+      <p><a href="../assets/PODiff_ICML_2026_Poster.pptx">Download the original PowerPoint poster</a></p>
+    </section>
+
+    <section class="project-section project-bibtex" aria-labelledby="podiff-bibtex">
+      <h2 id="podiff-bibtex">BibTeX</h2>
+      <p>Cite the accepted ICML 2026 paper:</p>
+      <pre><code>@inproceedings{jadhav2026podiff,
+  title     = {{PODiff}: Latent Diffusion in Proper Orthogonal
+               Decomposition Space for Scientific Super-Resolution},
+  author    = {Jadhav, Onkar and French, Tim and Rayson, Matthew
+               and Jones, Nicole L.},
+  booktitle = {Proceedings of the 43rd International Conference
+               on Machine Learning},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=xCnJEgFKVC}
+}</code></pre>
+    </section>
+  </main>
+</body>
+</html>
